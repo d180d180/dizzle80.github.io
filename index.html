@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>DIzzle80</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: #050505;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* =========================
+       HERO / VIDEO
+    ========================= */
+
+    .hero {
+      height: 100svh;
+      min-height: 600px;
+
+      position: relative;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      overflow: hidden;
+    }
+
+    .video {
+      position: absolute;
+
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      z-index: 0;
+    }
+
+    /* Затемнение */
+
+    .hero::after {
+      content: "";
+
+      position: absolute;
+
+      inset: 0;
+
+      background:
+        linear-gradient(
+          to bottom,
+          rgba(0,0,0,.2),
+          rgba(0,0,0,.25) 45%,
+          rgba(0,0,0,.8)
+        );
+
+      z-index: 1;
+    }
+
+    /* Шум */
+
+    .noise {
+      position: absolute;
+
+      inset: 0;
+
+      z-index: 2;
+
+      pointer-events: none;
+
+      opacity: .06;
+
+      background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    }
+
+    /* Верх */
+
+    .top {
+      position: absolute;
+
+      top: 0;
+      left: 0;
+      right: 0;
+
+      z-index: 5;
+
+      padding: 25px 30px;
+
+      display: flex;
+      justify-content: space-between;
+
+      font-size: 11px;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+    }
+
+    .top span:last-child {
+      color: rgba(255,255,255,.55);
+    }
+
+    /* Имя */
+
+    .hero-content {
+      position: relative;
+
+      z-index: 4;
+
+      text-align: center;
+
+      transform: translateY(20px);
+    }
+
+    .hero-name {
+      margin: 0;
+
+      font-size: clamp(65px, 14vw, 190px);
+
+      line-height: .8;
+
+      font-weight: 900;
+
+      letter-spacing: -9px;
+
+      text-shadow:
+        0 15px 50px rgba(0,0,0,.5);
+    }
+
+    .hero-name span {
+      color: transparent;
+
+      -webkit-text-stroke:
+        1px rgba(255,255,255,.8);
+    }
+
+    .hero-subtitle {
+      margin-top: 30px;
+
+      font-size: 11px;
+
+      letter-spacing: 5px;
+
+      color: rgba(255,255,255,.7);
+
+      text-transform: uppercase;
+    }
+
+    /* Скролл */
+
+    .scroll {
+      position: absolute;
+
+      bottom: 30px;
+
+      left: 50%;
+
+      transform: translateX(-50%);
+
+      z-index: 5;
+
+      color: rgba(255,255,255,.7);
+
+      text-decoration: none;
+
+      font-size: 10px;
+
+      letter-spacing: 4px;
+
+      text-transform: uppercase;
+
+      animation: float 2s ease-in-out infinite;
+    }
+
+    .scroll::after {
+      content: "↓";
+
+      display: block;
+
+      text-align: center;
+
+      margin-top: 10px;
+
+      font-size: 17px;
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translate(-50%,0);
+      }
+
+      50% {
+        transform: translate(-50%,7px);
+      }
+    }
+
+
+    /* =========================
+       CONTENT
+    ========================= */
+
+    .content {
+      position: relative;
+
+      background: #070707;
+
+      z-index: 10;
+    }
+
+    .section {
+      max-width: 1100px;
+
+      margin: auto;
+
+      padding: 120px 25px;
+    }
+
+    .label {
+      color: #555;
+
+      font-size: 10px;
+
+      letter-spacing: 4px;
+
+      margin-bottom: 30px;
+    }
+
+
+    /* =========================
+       RELEASE
+    ========================= */
+
+    .release {
+      display: grid;
+
+      grid-template-columns: 1fr 1fr;
+
+      gap: 60px;
+
+      align-items: center;
+    }
+
+    .cover {
+      aspect-ratio: 1;
+
+      overflow: hidden;
+
+      background: #151515;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: cover;
+
+      transition: transform 1s ease;
+    }
+
+    .cover:hover img {
+      transform: scale(1.04);
+    }
+
+    .release-info h2 {
+      margin: 0;
+
+      font-size: clamp(35px, 5vw, 70px);
+
+      line-height: .9;
+
+      letter-spacing: -3px;
+    }
+
+    .release-info p {
+      color: #666;
+
+      font-size: 13px;
+
+      margin: 20px 0 35px;
+    }
+
+    .listen {
+      display: inline-block;
+
+      padding: 16px 25px;
+
+      background: #fff;
+
+      color: #000;
+
+      text-decoration: none;
+
+      font-size: 11px;
+
+      font-weight: bold;
+
+      letter-spacing: 1px;
+
+      transition: .2s;
+    }
+
+    .listen:hover {
+      background: #ccc;
+    }
+
+
+    /* =========================
+       PLATFORMS
+    ========================= */
+
+    .platforms {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4, 1fr);
+
+      border-top: 1px solid #222;
+      border-left: 1px solid #222;
+    }
+
+    .platform {
+      min-height: 110px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      border-right: 1px solid #222;
+      border-bottom: 1px solid #222;
+
+      color: #aaa;
+
+      text-decoration: none;
+
+      font-size: 12px;
+
+      transition: .25s;
+    }
+
+    .platform:hover {
+      background: #151515;
+
+      color: #fff;
+    }
+
+
+    /* =========================
+       SOCIALS
+    ========================= */
+
+    .socials {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 25px;
+    }
+
+    .social {
+      color: #888;
+
+      text-decoration: none;
+
+      font-size: 14px;
+
+      transition: .2s;
+    }
+
+    .social:hover {
+      color: #fff;
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+      padding: 35px 25px;
+
+      border-top: 1px solid #1c1c1c;
+
+      display: flex;
+
+      justify-content: space-between;
+
+      color: #444;
+
+      font-size: 10px;
+
+      letter-spacing: 1px;
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media (max-width: 700px) {
+
+      .top {
+        padding: 20px;
+      }
+
+      .hero-name {
+        font-size: 20vw;
+
+        letter-spacing: -5px;
+      }
+
+      .hero-subtitle {
+        margin-top: 22px;
+
+        font-size: 9px;
+
+        letter-spacing: 3px;
+      }
+
+      .section {
+        padding: 80px 18px;
+      }
+
+      .release {
+        grid-template-columns: 1fr;
+
+        gap: 35px;
+      }
+
+      .platforms {
+        grid-template-columns:
+          repeat(2, 1fr);
+      }
+
+      .platform {
+        min-height: 85px;
+      }
+
+      footer {
+        padding: 25px 18px;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+  <!-- ФОНОВОЕ ВИДЕО -->
+
+  <video
+    class="video"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+    <source src="background.mp4" type="video/mp4">
+  </video>
+
+
+  <div class="noise"></div>
+
+
+  <div class="top">
+
+    <span>DIzzle80</span>
+
+    <span>Artist / 2026</span>
+
+  </div>
+
+
+  <div class="hero-content">
+
+    <h1 class="hero-name">
+      DIzzle<span>80</span>
+    </h1>
+
+    <div class="hero-subtitle">
+      independent artist
+    </div>
+
+  </div>
+
+
+  <a href="#music" class="scroll">
+    enter
+  </a>
+
+</section>
+
+
+
+<!-- =========================
+     CONTENT
+========================= -->
+
+<main class="content">
+
+
+  <!-- RELEASE -->
+
+  <section class="section" id="music">
+
+    <div class="label">
+      LATEST RELEASE
+    </div>
+
+
+    <div class="release">
+
+
+      <div class="cover">
+
+        <!-- ОБЛОЖКА ТРЕКА -->
+
+        <img
+          src="cover.jpg"
+          alt="DIzzle80 release"
+        >
+
+      </div>
+
+
+      <div class="release-info">
+
+        <h2>
+          НАЗВАНИЕ<br>
+          ТРЕКА
+        </h2>
+
+        <p>
+          DIzzle80 · 2026
+        </p>
+
+        <a
+          class="listen"
+          href="ТВОЯ_ССЫЛКА"
+          target="_blank"
+        >
+          LISTEN NOW →
+        </a>
+
+      </div>
+
+
+    </div>
+
+  </section>
+
+
+
+  <!-- PLATFORMS -->
+
+  <section class="section">
+
+    <div class="label">
+      LISTEN EVERYWHERE
+    </div>
+
+
+    <div class="platforms">
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_VK"
+        target="_blank"
+      >
+        VK МУЗЫКА
+      </a>
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_YANDEX"
+        target="_blank"
+      >
+        ЯНДЕКС МУЗЫКА
+      </a>
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_SPOTIFY"
+        target="_blank"
+      >
+        SPOTIFY
+      </a>
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_APPLE"
+        target="_blank"
+      >
+        APPLE MUSIC
+      </a>
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_YOUTUBE"
+        target="_blank"
+      >
+        YOUTUBE
+      </a>
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_ZVUK"
+        target="_blank"
+      >
+        ЗВУК
+      </a>
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_SOUNDCLOUD"
+        target="_blank"
+      >
+        SOUNDCLOUD
+      </a>
+
+
+      <a
+        class="platform"
+        href="ТВОЯ_ССЫЛКА_TIDAL"
+        target="_blank"
+      >
+        TIDAL
+      </a>
+
+
+    </div>
+
+  </section>
+
+
+
+  <!-- SOCIALS -->
+
+  <section class="section">
+
+    <div class="label">
+      ELSEWHERE
+    </div>
+
+
+    <div class="socials">
+
+      <a
+        class="social"
+        href="ТВОЙ_TELEGRAM"
+        target="_blank"
+      >
+        Telegram ↗
+      </a>
+
+
+      <a
+        class="social"
+        href="ТВОЙ_VK"
+        target="_blank"
+      >
+        VK ↗
+      </a>
+
+
+      <a
+        class="social"
+        href="ТВОЙ_TIKTOK"
+        target="_blank"
+      >
+        TikTok ↗
+      </a>
+
+
+      <a
+        class="social"
+        href="ТВОЙ_YOUTUBE"
+        target="_blank"
+      >
+        YouTube ↗
+      </a>
+
+    </div>
+
+  </section>
+
+
+</main>
+
+
+
+<footer>
+
+  <span>DIzzle80</span>
+
+  <span>© 2026</span>
+
+</footer>
+
+
+</body>
+</html>
